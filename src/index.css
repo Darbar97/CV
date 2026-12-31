@@ -61,6 +61,21 @@
   h1, h2, h3, .font-heading {
     font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
   }
+
+  /* Accessible keyboard focus styles */
+  :focus-visible {
+    outline: 2px solid #7c3aed;
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+  .dark :focus-visible {
+    outline-color: #a78bfa;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
 /* Touch action helpers */
@@ -125,6 +140,25 @@
 }
 
 .animate-spin-cube:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle floating animation for social cards */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-slow:hover,
+.animate-float-slow:focus-within {
   animation-play-state: paused;
 }
 
@@ -193,3 +227,23 @@
   );
 }
 
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-float-slow,
+  .animate-spin-cube,
+  .animate-shimmer::after {
+    animation: none !important;
+  }
+}

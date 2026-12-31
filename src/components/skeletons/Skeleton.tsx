@@ -7,6 +7,7 @@ export interface SkeletonProps {
   height?: string | number;
   animation?: 'shimmer' | 'pulse' | 'none';
   id?: string;
+  style?: React.CSSProperties;
 }
 
 export const Skeleton: React.FC<SkeletonProps> = ({
@@ -16,6 +17,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
   height,
   animation = 'shimmer',
   id,
+  style,
 }) => {
   const getVariantClass = () => {
     switch (variant) {
@@ -50,6 +52,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
   const inlineStyle: React.CSSProperties = {
     ...(width !== undefined ? { width } : {}),
     ...(height !== undefined ? { height } : {}),
+    ...style,
   };
 
   return (
@@ -58,7 +61,6 @@ export const Skeleton: React.FC<SkeletonProps> = ({
       style={inlineStyle}
       className={`bg-zinc-200/80 dark:bg-zinc-800/80 border border-zinc-200/50 dark:border-zinc-700/50 ${getVariantClass()} ${getAnimationClass()} ${className}`}
       aria-hidden="true"
-      role="status"
     />
   );
 };

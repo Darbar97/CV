@@ -5,8 +5,11 @@ export const ProjectCardSkeleton: React.FC = () => {
   return (
     <div className="h-full flex flex-col justify-between bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-xs">
       <div className="space-y-4">
+        {/* Project Image Placeholder */}
+        <Skeleton variant="rounded" className="aspect-[16/9] w-full shrink-0" />
+
         {/* Meta Badge & Year Row */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between pt-1">
           <Skeleton variant="badge" className="w-24 h-6" />
           <Skeleton variant="text" className="w-12 h-4" />
         </div>

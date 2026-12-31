@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
+import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -64,6 +65,14 @@ function PortfolioApp() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fafaf9] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-zinc-900 dark:selection:bg-zinc-100 selection:text-white dark:selection:text-zinc-900 transition-colors overflow-x-hidden w-full relative">
+      {/* Accessible Skip Navigation Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-zinc-900 focus:text-white dark:focus:bg-zinc-100 dark:focus:text-zinc-900 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm font-semibold"
+      >
+        Skip to main content
+      </a>
+
       {/* Scroll Progress Bar & Floating Scroll to Top */}
       <ScrollProgress />
 
@@ -74,7 +83,7 @@ function PortfolioApp() {
       />
 
       {/* Main Content Sections */}
-      <main className="flex-1 w-full overflow-x-hidden">
+      <main id="main-content" tabIndex={-1} className="flex-1 w-full overflow-x-hidden focus:outline-none">
         <Hero onOpenResume={() => setResumeModalOpen(true)} />
         <About />
         <Projects 
@@ -92,7 +101,7 @@ function PortfolioApp() {
         />
         <ResumeSection onOpenResume={() => setResumeModalOpen(true)} />
         <Contact />
-        <SocialLinks />
+        <SocialLinks isLoading={isDataFetching} />
       </main>
 
       {/* Interactive Command Palette (⌘K) */}
@@ -132,8 +141,10 @@ function PortfolioApp() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <PortfolioApp />
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <PortfolioApp />
+      </ThemeProvider>
+    </MotionConfig>
   );
 }

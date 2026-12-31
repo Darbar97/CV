@@ -10,9 +10,9 @@ export const PERSONAL_INFO = {
   whatsappNumber: "+91 9106635073",
   whatsapp: "https://wa.me/919106635073",
   email: "premparmar9161@gmail.com",
-  linkedin: "https://www.linkedin.com/in/prem-parmar-196b3731a?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-  github: "https://github.com/premparmar",
-  instagram: "https://www.instagram.com/_prem_.97?igsh=ampubWdhbG9hNTg2",
+  linkedin: "https://www.linkedin.com/in/prem-parmar-196b3731a",
+  github: "https://github.com/Darbar97",
+  instagram: "https://www.instagram.com/_prem_.97/",
   resumeUrl: "/premkumar-parmar-resume.pdf",
   status: "Open to Internships & Junior Web Developer Opportunities",
   bio: "Dedicated Computer Science & Engineering student passionate about building functional, responsive web applications and exploring modern AI technologies. Skilled in turning design concepts into reliable web interfaces using modern frontend tools, with a strong focus on clean code, accessible design, and high performance.",
@@ -41,7 +41,7 @@ export const PROJECTS: Project[] = [
     imageUrl: "/images/projects/web-app-auth-portal.svg",
     imageAlt: "Web Application and Authentication Portal interface preview built with React by Premkumar Parmar",
     liveUrl: "https://frontend-five-nu-xvp54qnk44.vercel.app",
-    githubUrl: "https://github.com/premparmar",
+    githubUrl: "https://github.com/Darbar97",
     architectureDetails: "Engineered with modular functional React components, custom hook-based form management, accessible form inputs with instant feedback, and secure token/credential handling patterns.",
     metricsOrOutcome: "100% responsive across mobile, tablet, and desktop breakpoints with zero-downtime Vercel deployment."
   },
@@ -61,7 +61,7 @@ export const PROJECTS: Project[] = [
     imageUrl: "/images/projects/personal-portfolio-site.svg",
     imageAlt: "Premkumar Parmar personal portfolio website preview interface",
     liveUrl: "https://personal-portfolio-zeta-three-20.vercel.app",
-    githubUrl: "https://github.com/premparmar",
+    githubUrl: "https://github.com/Darbar97",
     architectureDetails: "Structured with semantic HTML5 landmarks, responsive flexbox and grid hierarchies, and accessible keyboard navigation.",
     metricsOrOutcome: "Fast load times, pristine contrast ratio meeting WCAG AA standards, and fluid layout scaling."
   },
@@ -80,7 +80,7 @@ export const PROJECTS: Project[] = [
     techStack: ["Python", "Generative AI", "IBM SkillsBuild", "Prompt Architecture"],
     imageUrl: "/images/projects/ai-agent-exploration.svg",
     imageAlt: "AI Agent and prompt orchestration workflow architecture diagram by Premkumar Parmar",
-    githubUrl: "https://github.com/premparmar",
+    githubUrl: "https://github.com/Darbar97",
     architectureDetails: "Utilizes Python-based reasoning loops with structured input/output schemas for document parsing and interactive query answering.",
     metricsOrOutcome: "Demonstrates practical integration of generative AI tools for modern software development."
   }
