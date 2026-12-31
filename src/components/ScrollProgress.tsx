@@ -60,11 +60,11 @@ export const ScrollProgress: React.FC = () => {
           id="scroll-to-top-btn"
           type="button"
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-30 p-2.5 rounded-full bg-zinc-900/90 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 border border-zinc-700/60 dark:border-zinc-300/80 backdrop-blur-md cursor-pointer flex items-center justify-center group"
+          className="fixed bottom-20 right-4 sm:right-6 z-30 p-2.5 rounded-full bg-zinc-900/90 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 border border-zinc-700/60 dark:border-zinc-300/80 backdrop-blur-md cursor-pointer flex items-center justify-center group"
           title="Scroll back to top"
           aria-label="Scroll back to top of page"
         >
-          <ArrowUp className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
+          <ArrowUp className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
         </button>
       )}
     </>

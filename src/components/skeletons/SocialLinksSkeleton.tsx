@@ -19,10 +19,10 @@ export const SocialCardSkeleton: React.FC = () => {
   );
 };
 
-export const SocialLinksSkeleton: React.FC<{ count?: number }> = ({ count = 3 }) => {
+export const SocialLinksSkeleton: React.FC<{ count?: number }> = ({ count = 4 }) => {
   return (
     <div
-      className="grid grid-cols-1 sm:grid-cols-3 gap-5"
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
       role="status"
       aria-label="Loading social links"
     >

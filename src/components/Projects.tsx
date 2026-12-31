@@ -21,6 +21,7 @@ export const Projects: React.FC<ProjectsProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [internalModalProject, setInternalModalProject] = useState<Project | null>(null);
   const [localLoading, setLocalLoading] = useState(false);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const fetchTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -142,17 +143,27 @@ export const Projects: React.FC<ProjectsProps> = ({
                   {/* Project Image */}
                   {project.imageUrl && (
                     <div className="relative rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/80 aspect-[16/9] w-full shrink-0 shadow-2xs">
-                      <img
-                        src={project.imageUrl}
-                        alt={project.imageAlt || `${project.title} - Premkumar Parmar`}
-                        width={640}
-                        height={360}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
+                      {!failedImages[project.id] ? (
+                        <img
+                          src={project.imageUrl}
+                          alt={project.imageAlt || `${project.title} - Premkumar Parmar`}
+                          width={640}
+                          height={360}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [project.id]: true }))
+                          }
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900">
+                          <Code2 className="w-7 h-7 text-zinc-500 dark:text-zinc-400 mb-1.5" aria-hidden="true" />
+                          <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                            {project.title}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -260,11 +271,10 @@ export const Projects: React.FC<ProjectsProps> = ({
         <ScrollReveal direction="up" delay={0.15}>
           <div className="mt-14 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold tracking-wider uppercase text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Verified Live Production Deployments on Vercel</span>
+              <h3 className="text-sm font-bold tracking-wider uppercase text-zinc-500 dark:text-zinc-400">
+                Verified Live Production Deployments on Vercel
               </h3>
-              <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
                 2 Active Deployments
               </span>
             </div>
@@ -273,9 +283,8 @@ export const Projects: React.FC<ProjectsProps> = ({
               {/* Live App 1 */}
               <div className="p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl flex flex-col justify-between gap-4 shadow-xs">
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-emerald-700 dark:text-emerald-400">
                       Production Live
                     </span>
                     <span className="text-[11px] text-zinc-500 dark:text-zinc-400">Final Year Project</span>
@@ -313,9 +322,8 @@ export const Projects: React.FC<ProjectsProps> = ({
               {/* Live App 2 */}
               <div className="p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl flex flex-col justify-between gap-4 shadow-xs">
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-emerald-700 dark:text-emerald-400">
                       Production Live
                     </span>
                     <span className="text-[11px] text-zinc-500 dark:text-zinc-400">Identity &amp; Portfolio</span>

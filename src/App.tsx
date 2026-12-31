@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
@@ -20,9 +20,18 @@ import { ResumeModal } from './components/ResumeModal';
 import { CommandPalette } from './components/CommandPalette';
 import { ScrollProgress } from './components/ScrollProgress';
 import { PerformanceMonitor } from './components/PerformanceMonitor';
+import { NotFound } from './components/NotFound';
 import { Project, Certification } from './types';
 
+const PortfolioChatbot = lazy(() => import('./components/PortfolioChatbot'));
+
+const DEFAULT_TITLE = 'Premkumar Parmar | Frontend Developer & AI Enthusiast';
+const VALID_PATHS = new Set(['/', '', '/index.html']);
+
 function PortfolioApp() {
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -30,6 +39,20 @@ function PortfolioApp() {
   // Default to false for fastest First Contentful Paint (FCP) and Largest Contentful Paint (LCP)
   const [isDataFetching, setIsDataFetching] = useState(false);
   const fetchTimeoutRef = useRef<number | null>(null);
+
+  const isNotFound = !VALID_PATHS.has(currentPath);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    document.title = isNotFound ? 'Page Not Found | Premkumar Parmar' : DEFAULT_TITLE;
+  }, [isNotFound]);
 
   useEffect(() => {
     return () => {
@@ -62,6 +85,18 @@ function PortfolioApp() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  if (isNotFound) {
+    return (
+      <NotFound
+        path={currentPath}
+        onGoHome={() => {
+          setCurrentPath('/');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fafaf9] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-zinc-900 dark:selection:bg-zinc-100 selection:text-white dark:selection:text-zinc-900 transition-colors overflow-x-hidden w-full relative">
@@ -135,6 +170,11 @@ function PortfolioApp() {
         reportToAnalytics={true}
         enableDevWidget={true}
       />
+
+      {/* Lazy-loaded AI Portfolio Assistant */}
+      <Suspense fallback={null}>
+        <PortfolioChatbot />
+      </Suspense>
     </div>
   );
 }

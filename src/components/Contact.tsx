@@ -6,6 +6,7 @@ import {
   Github, 
   Linkedin, 
   Instagram,
+  Youtube,
   Send, 
   Copy, 
   Check, 
@@ -45,6 +46,11 @@ export const Contact: React.FC = () => {
   }>({});
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  // Spam protection: honeypot value, mount timestamp, and submit cooldown
+  const [honeypot, setHoneypot] = useState('');
+  const [spamError, setSpamError] = useState<string | null>(null);
+  const formLoadedAtRef = useRef<number>(Date.now());
+  const lastSubmitAtRef = useRef<number>(0);
 
   useEffect(() => {
     return () => {
@@ -116,6 +122,26 @@ export const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSpamError(null);
+
+    // 1. Honeypot check: bots fill hidden fields
+    if (honeypot.trim() !== '') {
+      setSpamError('Submission blocked by spam protection.');
+      return;
+    }
+
+    // 2. Minimum interaction time check (blocks instant bot submissions)
+    const now = Date.now();
+    if (now - formLoadedAtRef.current < 2500) {
+      setSpamError('Please take a moment to review your message before submitting.');
+      return;
+    }
+
+    // 3. Cooldown rate limit between submissions
+    if (lastSubmitAtRef.current > 0 && now - lastSubmitAtRef.current < 15000) {
+      setSpamError('Please wait a few seconds before sending another message.');
+      return;
+    }
 
     const nameErr = validateField('name', formState.name);
     const emailErr = validateField('email', formState.email);
@@ -136,6 +162,7 @@ export const Contact: React.FC = () => {
       return;
     }
 
+    lastSubmitAtRef.current = now;
     // Trigger feedback and immediately open mail client
     setIsSubmitted(true);
     openMailClient();
@@ -390,20 +417,37 @@ export const Contact: React.FC = () => {
                 </a>
 
                 <a
+                  id="contact-youtube-card"
+                  href={PERSONAL_INFO.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-white dark:bg-zinc-800/90 rounded-xl border border-red-200 dark:border-red-800/50 hover:border-red-400 dark:hover:border-red-600 flex items-center justify-between transition-colors group shadow-2xs"
+                >
+                  <div className="flex items-center gap-2">
+                    <Youtube className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />
+                    <div className="truncate">
+                      <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 block">YouTube</span>
+                      <span className="text-[10px] text-red-600/80 dark:text-red-400/80 truncate block">@prem_16</span>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-red-400 group-hover:text-red-600 shrink-0" aria-hidden="true" />
+                </a>
+
+                <a
                   id="contact-whatsapp-card"
                   href={PERSONAL_INFO.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 bg-white dark:bg-zinc-800/90 rounded-xl border border-emerald-200 dark:border-emerald-800 hover:border-emerald-400 dark:hover:border-emerald-600 flex items-center justify-between transition-colors group shadow-2xs"
+                  className="sm:col-span-2 p-3 bg-white dark:bg-zinc-800/90 rounded-xl border border-emerald-200 dark:border-emerald-800 hover:border-emerald-400 dark:hover:border-emerald-600 flex items-center justify-between transition-colors group shadow-2xs"
                 >
                   <div className="flex items-center gap-2">
-                    <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                     <div className="truncate">
                       <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 block">WhatsApp</span>
-                      <span className="text-[10px] text-emerald-600/80 dark:text-emerald-400/80 truncate block">Instant Chat</span>
+                      <span className="text-[10px] text-emerald-600/80 dark:text-emerald-400/80 truncate block">Instant Chat · {PERSONAL_INFO.whatsappNumber}</span>
                     </div>
                   </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-emerald-500 group-hover:text-emerald-700 shrink-0" />
+                  <ExternalLink className="w-3.5 h-3.5 text-emerald-500 group-hover:text-emerald-700 shrink-0" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -526,8 +570,31 @@ export const Contact: React.FC = () => {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  
+                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                  {/* Honeypot field hidden from human visitors & screen readers */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="contact-website-hp">Leave this field empty</label>
+                    <input
+                      id="contact-website-hp"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </div>
+
+                  {spamError && (
+                    <div
+                      role="alert"
+                      className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300 flex items-center gap-2"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{spamError}</span>
+                    </div>
+                  )}
+
                   {/* Topic selection chips */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 block">

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Instagram, Github, Linkedin, ArrowUpRight, RefreshCw } from "lucide-react";
+import { Instagram, Github, Linkedin, Youtube, ArrowUpRight, RefreshCw } from "lucide-react";
 import { SocialLinksSkeleton } from "./skeletons";
 
 const socials = [
@@ -41,6 +41,19 @@ const socials = [
     iconWrapClass: "bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 group-hover:bg-blue-500/20",
     arrowClass: "group-hover:text-blue-600 dark:group-hover:text-blue-400",
     ringClass: "focus-visible:ring-blue-500",
+  },
+  {
+    name: "YouTube",
+    username: "@prem_16",
+    url: "https://youtube.com/@prem_16",
+    icon: Youtube,
+    floatDelay: "2.1s",
+    glowClass: "from-red-500/25 via-rose-500/20 to-orange-500/20",
+    hoverBorderClass: "hover:border-red-400/70 dark:hover:border-red-400/50",
+    hoverBgClass: "hover:bg-red-50/70 dark:hover:bg-red-500/10",
+    iconWrapClass: "bg-red-500/10 dark:bg-red-500/15 text-red-600 dark:text-red-400 group-hover:bg-red-500/20",
+    arrowClass: "group-hover:text-red-600 dark:group-hover:text-red-400",
+    ringClass: "focus-visible:ring-red-500",
   },
 ];
 
@@ -87,7 +100,7 @@ export default function SocialLinks({ isLoading: parentLoading = false }: Social
         <div className="w-[42rem] h-48 rounded-full bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-blue-500/10 blur-3xl opacity-70 dark:opacity-100" />
       </div>
 
-      <div className="relative max-w-4xl mx-auto text-center">
+      <div className="relative max-w-6xl mx-auto text-center">
         <p className="text-xs font-bold tracking-[0.2em] uppercase text-purple-600 dark:text-purple-400 mb-3">
           Connect With Me
         </p>
@@ -118,7 +131,7 @@ export default function SocialLinks({ isLoading: parentLoading = false }: Social
         {isLoading ? (
           <SocialLinksSkeleton count={socials.length} />
         ) : (
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-6" role="list">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" role="list">
             {socials.map((social) => {
               const Icon = social.icon;
 

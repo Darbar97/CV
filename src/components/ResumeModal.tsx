@@ -51,15 +51,18 @@ Halol, Gujarat, India | Phone: ${PERSONAL_INFO.phone} | WhatsApp: ${PERSONAL_INF
 Email: ${PERSONAL_INFO.email}
 LinkedIn: ${PERSONAL_INFO.linkedin}
 GitHub: ${PERSONAL_INFO.github}
+Instagram: ${PERSONAL_INFO.instagram}
+YouTube: ${PERSONAL_INFO.youtube}
 
 ABOUT ME
 ${PERSONAL_INFO.bio}
 
 EDUCATION
-1. Diploma in Computer Science & Engineering (2023–2026)
+1. BTech in Computer Science & Engineering — Currently Pursuing
+2. Diploma in Computer Science & Engineering (Completed, 2023–2026)
    ITM SLS Baroda University — CGPA: 6.59 | Enrollment No: 23C11086
    (Parmar Premkumar Rajeshkumar / Diploma Engineering)
-2. Secondary School Certificate (SSC, 10th Grade) (2023)
+3. Secondary School Certificate (SSC, 10th Grade) (Completed, 2023)
    GSEB Board, Gujarat — Percentage: 61.16%
 
 TECHNICAL SKILLS

@@ -48,6 +48,7 @@ export const About: React.FC = () => {
                     alt="Premkumar Parmar, Computer Science and Engineering student and frontend developer"
                     width="128"
                     height="128"
+                    referrerPolicy="no-referrer"
                     className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover shadow-xs border border-zinc-200 dark:border-zinc-700 bg-zinc-900"
                     loading="lazy"
                     onError={() => setProfileImgError(true)}
@@ -77,7 +78,7 @@ export const About: React.FC = () => {
                   Computer Science &amp; Engineering Student | Frontend Developer | AI Enthusiast
                 </p>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  ITM SLS Baroda University (2023–2026) • Halol, Gujarat
+                  BTech in CSE (Currently Pursuing) · Diploma in CSE (Completed, 2023–2026)
                 </p>
               </div>
             </div>
@@ -85,9 +86,10 @@ export const About: React.FC = () => {
             {/* Detailed Bio Narrative */}
             <div className="space-y-4 text-zinc-600 dark:text-zinc-300 leading-relaxed text-base">
               <p>
-                Hello! I am <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">{PERSONAL_INFO.name}</strong>, 
-                a Computer Science &amp; Engineering diploma student at{' '}
-                <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">ITM SLS Baroda University</strong>, Gujarat (Class of 2026).
+                Hello! I am <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">{PERSONAL_INFO.name}</strong>,
+                a Computer Science &amp; Engineering student who has completed a Diploma in Computer Science &amp; Engineering at{' '}
+                <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">ITM SLS Baroda University</strong>, Gujarat (2023–2026),
+                and is currently pursuing a <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">BTech in Computer Science &amp; Engineering</strong>.
               </p>
               <p>
                 My focus centers on developing reliable, accessible, and high-performance web interfaces 
@@ -205,14 +207,28 @@ export const About: React.FC = () => {
                     <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-white dark:bg-zinc-900 border-2 border-zinc-900 dark:border-zinc-100" />
                     
                     <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center justify-between gap-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 inline-flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          {edu.duration}
+                          <Calendar className="w-3 h-3" aria-hidden="true" />
+                          <span>{edu.duration}</span>
                         </span>
-                        <span className="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded bg-zinc-200/60 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">
-                          {edu.grade}
-                        </span>
+                        <div className="flex items-center gap-1.5 text-xs">
+                          {edu.status && (
+                            <span
+                              className={`font-semibold ${
+                                edu.status === 'Currently Pursuing'
+                                  ? 'text-blue-700 dark:text-blue-400'
+                                  : 'text-emerald-700 dark:text-emerald-400'
+                              }`}
+                            >
+                              {edu.status}
+                            </span>
+                          )}
+                          {edu.status && <span className="text-zinc-300 dark:text-zinc-600" aria-hidden="true">·</span>}
+                          <span className="font-semibold text-zinc-800 dark:text-zinc-200 tabular-nums">
+                            {edu.grade}
+                          </span>
+                        </div>
                       </div>
 
                       <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
@@ -220,7 +236,7 @@ export const About: React.FC = () => {
                       </h4>
 
                       <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                        <Building2 className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
+                        <Building2 className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
                         <span>{edu.institution}</span>
                       </div>
 
@@ -241,12 +257,11 @@ export const About: React.FC = () => {
               {/* University Record Details Notice */}
               <div className="p-3.5 bg-white dark:bg-zinc-800/80 rounded-xl border border-zinc-200 dark:border-zinc-700 space-y-1.5 text-xs">
                 <span className="font-semibold text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300" />
-                  Academic Profile Verification
+                  <Award className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />
+                  Academic Profile Summary
                 </span>
                 <p className="text-zinc-500 dark:text-zinc-400 text-[11px] leading-relaxed">
-                  Parmar Premkumar Rajeshkumar (DE / Diploma Engineering, Batch 2023–2026), 
-                  ITM SLS Baroda University.
+                  Parmar Premkumar Rajeshkumar — Diploma in Computer Science &amp; Engineering (Completed, 2023–2026, ITM SLS Baroda University) and BTech in Computer Science &amp; Engineering (Currently Pursuing).
                 </p>
               </div>
 

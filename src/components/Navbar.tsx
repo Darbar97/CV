@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, FileText, Send, Github, Linkedin, Instagram, Mail, Sun, Moon, MessageCircle, Search } from 'lucide-react';
+import { Menu, X, FileText, Send, Github, Linkedin, Instagram, Youtube, Mail, Sun, Moon, MessageCircle, Search } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 
@@ -28,7 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenCommand }) =
           return;
         }
 
-        const sections = ['home', 'about', 'projects', 'skills', 'certifications', 'resume', 'contact'];
+        const sections = ['home', 'about', 'education', 'projects', 'skills', 'certifications', 'resume', 'contact', 'social-links'];
         for (const section of sections) {
           const el = document.getElementById(section);
           if (el) {
@@ -68,9 +68,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenCommand }) =
 
   const navLinks = [
     { name: 'About', href: '#about' },
+    { name: 'Education', href: '#education' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
-    { name: 'Certifications', href: '#certifications' },
+    { name: 'Certificates', href: '#certifications' },
     { name: 'Resume', href: '#resume' },
   ];
 
@@ -322,6 +323,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenCommand }) =
                 className="w-11 h-11 flex items-center justify-center rounded-xl bg-pink-50 dark:bg-pink-950/40 text-pink-700 dark:text-pink-300 hover:text-pink-600 transition-colors"
               >
                 <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href={PERSONAL_INFO.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube Channel"
+                className="w-11 h-11 flex items-center justify-center rounded-xl bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 hover:text-red-600 transition-colors"
+              >
+                <Youtube className="w-4 h-4" />
               </a>
               <a
                 href={PERSONAL_INFO.whatsapp}

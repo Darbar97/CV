@@ -48,6 +48,7 @@ export interface EducationItem {
   institution: string;
   location: string;
   duration: string;
+  status?: 'Completed' | 'Currently Pursuing';
   details: string;
   grade: string;
   enrollmentNo?: string;

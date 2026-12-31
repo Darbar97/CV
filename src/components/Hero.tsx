@@ -17,9 +17,10 @@ import {
   ExternalLink,
   ShieldCheck,
   Box,
-  MessageCircle
+  MessageCircle,
+  Youtube
 } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, CERTIFICATIONS } from '../data/portfolioData';
 import { Card3D } from './Card3D';
 import { TechCube3D } from './TechCube3D';
 import { copyToClipboardSafe } from '../utils/clipboard';
@@ -107,8 +108,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </div>
               <span className="text-zinc-300 dark:text-zinc-700 hidden sm:inline">•</span>
               <div className="flex items-center gap-1.5">
-                <GraduationCap className="w-4 h-4 text-zinc-500 dark:text-zinc-400 shrink-0" />
-                <span>ITM SLS Baroda University (2023–2026)</span>
+                <GraduationCap className="w-4 h-4 text-zinc-500 dark:text-zinc-400 shrink-0" aria-hidden="true" />
+                <span>Diploma CSE (Completed) · BTech CSE (Pursuing)</span>
               </div>
             </div>
 
@@ -203,6 +204,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </a>
 
               <a
+                id="hero-youtube-link"
+                href={PERSONAL_INFO.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] text-xs font-medium text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 hover:bg-red-100 dark:hover:bg-red-900/50 border border-red-200 dark:border-red-800/60 rounded-lg transition-colors"
+              >
+                <Youtube className="w-3.5 h-3.5 text-red-600 dark:text-red-400" aria-hidden="true" />
+                <span>YouTube</span>
+                <ExternalLink className="w-2.5 h-2.5 text-red-400" aria-hidden="true" />
+              </a>
+
+              <a
                 id="hero-whatsapp-link"
                 href={PERSONAL_INFO.whatsapp}
                 target="_blank"
@@ -210,9 +223,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/80 rounded-lg transition-colors"
                 title="Chat on WhatsApp"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <span>WhatsApp</span>
-                <ExternalLink className="w-2.5 h-2.5 text-emerald-500/70" />
+                <ExternalLink className="w-2.5 h-2.5 text-emerald-500/70" aria-hidden="true" />
               </a>
 
               {/* Quick Copy Email */}
@@ -324,11 +337,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                         alt="Premkumar Parmar"
                         width="72"
                         height="72"
+                        referrerPolicy="no-referrer"
                         className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl object-cover border border-zinc-200 dark:border-zinc-700 bg-zinc-900 shadow-xs"
                       />
-                      <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-zinc-900 flex items-center justify-center shadow-xs" title="Available for hire">
-                        <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
-                      </div>
                     </div>
 
                     <div className="space-y-1 min-w-0">
@@ -341,8 +352,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                         Enrolment: 23C11086
                       </p>
                       <div className="inline-flex items-center gap-1 text-xs text-zinc-600 dark:text-zinc-300">
-                        <GraduationCap className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />
-                        <span>Diploma in Computer Science</span>
+                        <GraduationCap className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400 shrink-0" aria-hidden="true" />
+                        <span>BTech CSE (Pursuing) · Diploma (Completed)</span>
                       </div>
                     </div>
                   </div>
@@ -350,14 +361,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   {/* Key Credentials Strip */}
                   <div className="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
                     <div className="p-3 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl border border-zinc-100 dark:border-zinc-700/60">
-                      <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider block">University CGPA</span>
-                      <span className="text-lg font-bold text-zinc-900 dark:text-zinc-100 font-heading">6.59 / 10</span>
+                      <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider block">Diploma CGPA</span>
+                      <span className="text-lg font-bold text-zinc-900 dark:text-zinc-100 font-heading tabular-nums">6.59 / 10</span>
                       <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">ITM SLS Baroda Univ.</span>
                     </div>
                     <div className="p-3 bg-zinc-50 dark:bg-zinc-800/60 rounded-xl border border-zinc-100 dark:border-zinc-700/60">
                       <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider block">Certifications</span>
-                      <span className="text-lg font-bold text-zinc-900 dark:text-zinc-100 font-heading">4 Verified</span>
-                      <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">TCS iON, IBM, IIBF</span>
+                      <span className="text-lg font-bold text-zinc-900 dark:text-zinc-100 font-heading tabular-nums">{CERTIFICATIONS.length} Verified</span>
+                      <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">SCALER, TCS iON, IBM, IIBF</span>
                     </div>
                   </div>
 

@@ -13,9 +13,11 @@ export const PERSONAL_INFO = {
   linkedin: "https://www.linkedin.com/in/prem-parmar-196b3731a",
   github: "https://github.com/Darbar97",
   instagram: "https://www.instagram.com/_prem_.97/",
+  youtube: "https://youtube.com/@prem_16",
+  portfolio: "https://personal-portfolio-zeta-three-20.vercel.app/",
   resumeUrl: "/premkumar-parmar-resume.pdf",
   status: "Open to Internships & Junior Web Developer Opportunities",
-  bio: "Dedicated Computer Science & Engineering student passionate about building functional, responsive web applications and exploring modern AI technologies. Skilled in turning design concepts into reliable web interfaces using modern frontend tools, with a strong focus on clean code, accessible design, and high performance.",
+  bio: "Dedicated Computer Science & Engineering student (Diploma completed, BTech currently pursuing) passionate about building functional, responsive web applications and exploring modern AI technologies. Skilled in turning design concepts into reliable web interfaces using modern frontend tools, with a strong focus on clean code, accessible design, and high performance.",
   languages: [
     { name: "English", level: "Professional working proficiency" },
     { name: "Hindi", level: "Fluent / Native" },
@@ -211,11 +213,21 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const EDUCATION_LIST: EducationItem[] = [
   {
+    degree: "BTech in Computer Science & Engineering",
+    institution: "Undergraduate Engineering Program",
+    location: "Gujarat, India",
+    duration: "Currently Pursuing",
+    status: "Currently Pursuing",
+    details: "Advancing core computer science foundations, software engineering practices, frontend web development, and applied AI coursework.",
+    grade: "In Progress"
+  },
+  {
     degree: "Diploma in Computer Science & Engineering",
     institution: "ITM SLS Baroda University",
     location: "Vadodara / Gujarat, India",
     duration: "2023 – 2026",
-    details: "Coursework in Data Structures, Object-Oriented Programming, Database Management Systems, Web Development, and Software Engineering. Active in tech workshops and final year project development.",
+    status: "Completed",
+    details: "Completed coursework in Data Structures, Object-Oriented Programming, Database Management Systems, Web Development, and Software Engineering, including final year web authentication portal project.",
     grade: "CGPA: 6.59",
     enrollmentNo: "23C11086"
   },
@@ -224,6 +236,7 @@ export const EDUCATION_LIST: EducationItem[] = [
     institution: "GSEB Board, Gujarat",
     location: "Gujarat, India",
     duration: "2023",
+    status: "Completed",
     details: "Fundamental studies with strong foundations in Mathematics, Science, and Languages.",
     grade: "Percentage: 61.16%"
   }

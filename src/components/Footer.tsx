@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Instagram, Mail, Heart, MessageCircle } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Instagram, Youtube, Mail, MessageCircle } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -68,6 +68,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
+                href={PERSONAL_INFO.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube Channel"
+                className="p-2.5 text-red-400 hover:text-red-300 hover:bg-zinc-900 border border-zinc-800/80 hover:border-red-900/50 rounded-xl transition-all"
+                title="YouTube Channel"
+              >
+                <Youtube className="w-4 h-4" />
+              </a>
+              <a
                 href={PERSONAL_INFO.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -105,11 +115,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 sm:gap-x-8 gap-y-3 text-xs sm:text-sm font-medium text-zinc-300">
               <a href="#about" className="hover:text-white transition-colors py-1">About</a>
               <span className="text-zinc-700 hidden sm:inline">•</span>
+              <a href="#education" className="hover:text-white transition-colors py-1">Education</a>
+              <span className="text-zinc-700 hidden sm:inline">•</span>
               <a href="#projects" className="hover:text-white transition-colors py-1">Projects</a>
               <span className="text-zinc-700 hidden sm:inline">•</span>
               <a href="#skills" className="hover:text-white transition-colors py-1">Skills</a>
               <span className="text-zinc-700 hidden sm:inline">•</span>
-              <a href="#certifications" className="hover:text-white transition-colors py-1">Certifications</a>
+              <a href="#certifications" className="hover:text-white transition-colors py-1">Certificates</a>
               <span className="text-zinc-700 hidden sm:inline">•</span>
               <a href="#resume" className="hover:text-white transition-colors py-1">Resume</a>
               <span className="text-zinc-700 hidden sm:inline">•</span>
